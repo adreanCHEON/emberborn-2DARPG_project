@@ -90,4 +90,4 @@ offset_left = 40.0
 offset_top = 40.0
 offset_right = 600.0
 offset_bottom = 80.0
-text = "Emberborn - prototype  |  A/D 이동 · W/Space 점프 · S 빠른 낙하"
+text = "Emberborn - prototype  |  A/D 이동 · W/Space 점프 · S 빠른 낙하 · ESC 종료"
