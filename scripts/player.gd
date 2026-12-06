@@ -66,6 +66,9 @@ func _handle_jump() -> void:
 		velocity.y = jump_velocity
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+		# 버퍼 점프가 나갈 때 이미 키를 뗀 상태(짧은 탭)면 바로 낮은 점프로
+		if not Input.is_action_pressed("jump"):
+			velocity.y *= jump_cut
 	elif Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= jump_cut
 

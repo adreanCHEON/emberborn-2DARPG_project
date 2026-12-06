@@ -38,6 +38,7 @@ func _run() -> void:
 	await test_coyote_expired()
 	await test_no_double_via_coyote()
 	await test_jump_buffer()
+	await test_buffered_tap_is_short()
 	await test_max_fall()
 	await test_horizontal_snap()
 
@@ -222,6 +223,36 @@ func test_jump_buffer() -> void:
 			break
 	release_all()
 	check("jump_buffer", airborne and jumped, "airborne=%s jumped=%s" % [airborne, jumped])
+
+
+## 착지 직전에 짧게 톡 누르고 착지 전에 뗀 경우, 버퍼 점프도 낮은 점프여야 함.
+func test_buffered_tap_is_short() -> void:
+	await drain_input()
+	p.global_position = Vector2(-1000, -150)
+	p.velocity = Vector2.ZERO
+	await step(1)
+	var n := 0
+	while n < 120:
+		var dist := -p.global_position.y
+		if p.velocity.y > 0.0 and dist <= p.velocity.y * 0.06:
+			break
+		await step(1)
+		n += 1
+	Input.action_press("jump")
+	await step(1)
+	Input.action_release("jump")
+	# 착지 후 다시 떠올라 최고점에 도달할 때까지 기록
+	var landed := false
+	var min_y := 0.0
+	for i in 90:
+		await step(1)
+		if p.is_on_floor():
+			landed = true
+		if landed:
+			min_y = min(min_y, p.global_position.y)
+	var height := -min_y
+	release_all()
+	check("buffered_tap_is_short", height > 1.0 and height < 70.0, "height=%.1f" % height)
 
 
 func test_max_fall() -> void:
