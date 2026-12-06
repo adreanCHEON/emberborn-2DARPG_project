@@ -1,13 +1,68 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/ground_markers.gd" id="3_markers"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(6000, 120)
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Color" type="ColorRect" parent="Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.55, 0.7, 0.85, 1)
+
+[node name="FarMountains" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(1600, 0)
+repeat_times = 4
+
+[node name="Mountain1" type="Polygon2D" parent="FarMountains"]
+color = Color(0.4, 0.47, 0.6, 1)
+polygon = PackedVector2Array(-100, 600, 250, 330, 600, 600)
+
+[node name="Mountain2" type="Polygon2D" parent="FarMountains"]
+color = Color(0.36, 0.43, 0.56, 1)
+polygon = PackedVector2Array(400, 600, 750, 400, 1050, 600)
+
+[node name="Mountain3" type="Polygon2D" parent="FarMountains"]
+color = Color(0.4, 0.47, 0.6, 1)
+polygon = PackedVector2Array(900, 600, 1250, 300, 1700, 600)
+
+[node name="MidPillars" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(1200, 0)
+repeat_times = 4
+
+[node name="Pillar1" type="ColorRect" parent="MidPillars"]
+offset_left = 100.0
+offset_top = 360.0
+offset_right = 150.0
+offset_bottom = 600.0
+color = Color(0.45, 0.42, 0.47, 1)
+
+[node name="Pillar2" type="ColorRect" parent="MidPillars"]
+offset_left = 500.0
+offset_top = 420.0
+offset_right = 560.0
+offset_bottom = 600.0
+color = Color(0.45, 0.42, 0.47, 1)
+
+[node name="Pillar3" type="ColorRect" parent="MidPillars"]
+offset_left = 850.0
+offset_top = 330.0
+offset_right = 890.0
+offset_bottom = 600.0
+color = Color(0.45, 0.42, 0.47, 1)
 
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(0, 660)
@@ -19,8 +74,11 @@ shape = SubResource("RectangleShape2D_ground")
 offset_left = -3000.0
 offset_top = -60.0
 offset_right = 3000.0
-offset_bottom = 60.0
+offset_bottom = 1000.0
 color = Color(0.25, 0.2, 0.18, 1)
+
+[node name="GroundMarkers" type="Node2D" parent="."]
+script = ExtResource("3_markers")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(200, 600)
