@@ -8,13 +8,13 @@
 
 ## 필요한 것
 
-- **Godot 4.7.2** (표준판, .NET 아님) — 이 PC에는 `D:\Tools\Godot\` 에 설치되어 있습니다.
+- **Godot 4.7.2** (표준판, .NET 아님) — 이 PC에는 `C:\Tools\Godot\` 에 설치되어 있습니다.
 
 ## 프로젝트 여는 법 (에디터)
 
-1. `D:\Tools\Godot\godot.exe` 를 더블클릭합니다.
+1. `C:\Tools\Godot\godot.exe` 를 더블클릭합니다.
 2. 프로젝트 매니저 창에서 **가져오기(Import)** 를 누릅니다.
-3. `D:\emberborn\project.godot` 파일을 선택하고 **열기/편집** 을 누릅니다.
+3. `C:\emberborn\project.godot` 파일을 선택하고 **열기/편집** 을 누릅니다.
 4. 에디터 오른쪽 위 ▶ (또는 F5) 를 누르면 메인 씬이 실행됩니다.
 
 ## 명령줄에서 실행
@@ -22,9 +22,9 @@
 새 터미널(PowerShell)을 열고:
 
 ```powershell
-godot --path D:\emberborn            # 게임 실행
-godot --path D:\emberborn -e         # 에디터로 열기
-godot_console --headless --path D:\emberborn --import   # 리소스 가져오기만(창 없음)
+godot --path C:\emberborn            # 게임 실행
+godot --path C:\emberborn -e         # 에디터로 열기
+godot_console --headless --path C:\emberborn --import   # 리소스 가져오기만(창 없음)
 ```
 
 ## 폴더 구조
